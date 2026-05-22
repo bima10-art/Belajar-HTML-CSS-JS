@@ -1,0 +1,734 @@
+/* css/style.css — Personal Dashboard
+   Requirements: 9.2 (completed task styling), 13.2 (theme transition ≤100ms), 14.2 (WCAG AA)
+   ============================================================ */
+
+/* ============================================================
+   1. CSS Custom Properties (Color Tokens)
+   ============================================================ */
+
+:root {
+  /* Light theme defaults — all pairs meet WCAG 2.1 AA contrast */
+  --bg-primary:    #f5f5f5;
+  --bg-secondary:  #ffffff;
+  --text-primary:  #1a1a1a;
+  --text-secondary:#555555;
+  --accent:        #2563eb;
+  --accent-hover:  #1d4ed8;
+  --border:        #d1d5db;
+  --error:         #dc2626;
+  --shadow:        rgba(0, 0, 0, 0.1);
+
+  /* Spacing & shape */
+  --radius:        8px;
+  --radius-sm:     4px;
+  --spacing-xs:    4px;
+  --spacing-sm:    8px;
+  --spacing-md:    16px;
+  --spacing-lg:    24px;
+  --spacing-xl:    32px;
+
+  /* Typography */
+  --font-base:     system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:     "Courier New", Courier, monospace;
+  --font-size-sm:  0.8125rem;  /* 13px */
+  --font-size-base:1rem;       /* 16px */
+  --font-size-lg:  1.125rem;   /* 18px */
+  --font-size-xl:  1.5rem;     /* 24px */
+  --font-size-2xl: 2rem;       /* 32px */
+
+  /* Transition — ≤100 ms per Requirement 13.2 */
+  --theme-transition: background-color 80ms ease, color 80ms ease,
+                      border-color 80ms ease, box-shadow 80ms ease;
+}
+
+[data-theme="dark"] {
+  --bg-primary:    #0f172a;
+  --bg-secondary:  #1e293b;
+  --text-primary:  #f1f5f9;
+  --text-secondary:#94a3b8;
+  --accent:        #3b82f6;
+  --accent-hover:  #60a5fa;
+  --border:        #334155;
+  --error:         #f87171;
+  --shadow:        rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================================
+   2. Reset & Base
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Apply theme transition to the root elements — Requirement 13.2 */
+html,
+body {
+  transition: var(--theme-transition);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-base);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* Propagate transition to common elements so theme switch feels instant */
+button,
+input,
+select,
+textarea,
+a,
+section,
+header,
+nav {
+  transition: var(--theme-transition);
+}
+
+/* ============================================================
+   3. Layout — Page Shell
+   ============================================================ */
+
+body > header,
+body > main {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--spacing-lg);
+}
+
+/* ============================================================
+   4. Header
+   ============================================================ */
+
+header {
+  padding-block: var(--spacing-md);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-secondary);
+  box-shadow: 0 2px 4px var(--shadow);
+  /* full-bleed background while keeping content centered */
+  max-width: 100%;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+/* ============================================================
+   5. Main Grid — 2 columns desktop, 1 column mobile
+   ============================================================ */
+
+main {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-lg);
+  padding-block: var(--spacing-xl);
+}
+
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   6. Widget / Card Base
+   ============================================================ */
+
+main > section {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing-lg);
+  box-shadow: 0 2px 8px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+main > section h2 {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+/* ============================================================
+   7. Greeting Widget (lives in <header>)
+   ============================================================ */
+
+.greeting-widget {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.greeting-text {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.clock-time {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.clock-date {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.name-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.name-form label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   8. Theme Toggle Button
+   ============================================================ */
+
+#theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-family: var(--font-base);
+  white-space: nowrap;
+}
+
+#theme-toggle:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* ============================================================
+   9. Inputs & Labels (shared)
+   ============================================================ */
+
+input[type="text"],
+input[type="url"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-family: var(--font-base);
+  line-height: 1.5;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+input[type="text"]:disabled,
+input[type="url"]:disabled,
+input[type="number"]:disabled,
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+label {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+/* ============================================================
+   10. Buttons (shared)
+   ============================================================ */
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
+  background-color: var(--accent);
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  font-family: var(--font-base);
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Secondary / ghost button variant */
+button.btn-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+button.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-primary);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Danger button variant (delete actions) */
+button.btn-danger {
+  background-color: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+
+button.btn-danger:hover:not(:disabled) {
+  background-color: var(--error);
+  color: #ffffff;
+}
+
+/* ============================================================
+   11. Inline Validation Error Messages
+   ============================================================ */
+
+.error-message {
+  color: var(--error);
+  font-size: var(--font-size-sm);
+  min-height: 1.25em; /* reserve space so layout doesn't jump */
+  line-height: 1.4;
+}
+
+.error-message:empty {
+  /* hidden but still occupies reserved space */
+  visibility: hidden;
+}
+
+/* ============================================================
+   12. Focus Timer Widget
+   ============================================================ */
+
+.timer-widget {
+  /* inherits card base from main > section */
+}
+
+.timer-display {
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  text-align: center;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+}
+
+.timer-duration-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.timer-duration-row label {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.timer-duration-row input[type="number"] {
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.timer-controls {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.timer-controls button {
+  flex: 1;
+  min-width: 72px;
+}
+
+/* ============================================================
+   13. To-Do List Widget
+   ============================================================ */
+
+.todo-widget {
+  /* inherits card base */
+}
+
+.todo-add-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.todo-add-row label {
+  width: 100%;
+  margin-bottom: var(--spacing-xs);
+}
+
+.todo-add-row input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-add-row button {
+  flex-shrink: 0;
+}
+
+.todo-sort-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.todo-sort-row label {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.todo-sort-row select {
+  width: auto;
+  flex: 1;
+  min-width: 120px;
+}
+
+/* Task list */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: var(--spacing-xs); /* room for scrollbar */
+}
+
+/* Individual task item */
+.todo-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* Checkbox */
+.todo-list input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Task title span */
+.task-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  color: var(--text-primary);
+}
+
+/* Completed task — Requirement 9.2 */
+.task-completed .task-title {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* Edit input (hidden by default, shown during edit mode) */
+.task-edit-input {
+  flex: 1;
+  min-width: 0;
+  display: none;
+}
+
+.task-edit-input.visible {
+  display: block;
+}
+
+/* Task action buttons — small, icon-like */
+.task-edit-btn,
+.task-save-btn,
+.task-cancel-btn,
+.task-delete-btn {
+  padding: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  min-width: 32px;
+  flex-shrink: 0;
+}
+
+.task-edit-btn,
+.task-save-btn {
+  background-color: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.task-edit-btn:hover:not(:disabled),
+.task-save-btn:hover:not(:disabled) {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.task-cancel-btn {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+.task-cancel-btn:hover:not(:disabled) {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.task-delete-btn {
+  background-color: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.task-delete-btn:hover:not(:disabled) {
+  background-color: var(--error);
+  color: #ffffff;
+}
+
+/* ============================================================
+   14. Quick Links Widget
+   ============================================================ */
+
+.links-widget {
+  /* inherits card base */
+}
+
+.links-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.links-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.links-field label {
+  margin-bottom: 0;
+}
+
+#link-add {
+  align-self: flex-start;
+}
+
+/* Links panel — wrapping flex row */
+.links-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+/* Individual link item — flex row with visible delete control
+   Requirement 12.1: delete control must be visible */
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  max-width: 220px;
+}
+
+.link-item a {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.link-item a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.link-item a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Delete button — always visible, compact */
+.link-delete-btn {
+  flex-shrink: 0;
+  padding: 2px var(--spacing-xs);
+  font-size: 0.75rem;
+  min-width: 24px;
+  background-color: transparent;
+  color: var(--error);
+  border-color: var(--error);
+  border-radius: var(--radius-sm);
+  line-height: 1.4;
+}
+
+.link-delete-btn:hover:not(:disabled) {
+  background-color: var(--error);
+  color: #ffffff;
+}
+
+/* ============================================================
+   15. Scrollbar Styling (optional, non-critical)
+   ============================================================ */
+
+.todo-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.todo-list::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+  border-radius: 3px;
+}
+
+.todo-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.todo-list::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ============================================================
+   16. Utility Classes
+   ============================================================ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   17. Responsive Adjustments
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .clock-time {
+    font-size: var(--font-size-xl);
+  }
+
+  .timer-display {
+    font-size: 2.5rem;
+  }
+
+  .timer-controls {
+    flex-direction: column;
+  }
+
+  .timer-controls button {
+    width: 100%;
+  }
+
+  .todo-add-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .todo-add-row button {
+    width: 100%;
+  }
+
+  .link-item {
+    max-width: 100%;
+    width: 100%;
+  }
+}
